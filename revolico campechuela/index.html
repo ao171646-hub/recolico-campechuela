@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revolico Campechuela - Compra y Vende Local</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-store"></i>
+                    <h2>Revolico Campechuela</h2>
+                </div>
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Buscar productos, servicios, autos...">
+                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-login" id="loginBtn">Iniciar Sesión</button>
+                    <button class="btn-primary" id="publishBtn">Publicar Gratis</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Categorías -->
+    <section class="categories">
+        <div class="container">
+            <h3>Categorías Populares</h3>
+            <div class="categories-grid" id="categoriesGrid">
+                <div class="category-card" data-category="autos">
+                    <i class="fas fa-car"></i>
+                    <span>Autos y Motos</span>
+                </div>
+                <div class="category-card" data-category="electronica">
+                    <i class="fas fa-laptop"></i>
+                    <span>Electrónica</span>
+                </div>
+                <div class="category-card" data-category="casas">
+                    <i class="fas fa-home"></i>
+                    <span>Casas y Alquileres</span>
+                </div>
+                <div class="category-card" data-category="ropa">
+                    <i class="fas fa-tshirt"></i>
+                    <span>Ropa y Accesorios</span>
+                </div>
+                <div class="category-card" data-category="telefonos">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Teléfonos</span>
+                </div>
+                <div class="category-card" data-category="trabajo">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Trabajo</span>
+                </div>
+                <div class="category-card" data-category="servicios">
+                    <i class="fas fa-tools"></i>
+                    <span>Servicios</span>
+                </div>
+                <div class="category-card" data-category="otros">
+                    <i class="fas fa-th"></i>
+                    <span>Otros</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters">
+        <div class="container">
+            <div class="filters-content">
+                <div class="filter-group">
+                    <select id="categoryFilter">
+                        <option value="">Todas las categorías</option>
+                        <option value="autos">Autos y Motos</option>
+                        <option value="electronica">Electrónica</option>
+                        <option value="casas">Casas y Alquileres</option>
+                        <option value="ropa">Ropa y Accesorios</option>
+                        <option value="telefonos">Teléfonos</option>
+                        <option value="trabajo">Trabajo</option>
+                        <option value="servicios">Servicios</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <input type="number" id="priceFilter" placeholder="Precio máx. (CUP)">
+                </div>
+                <div class="filter-group">
+                    <button class="btn-clear" id="clearFilters">Limpiar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="products" id="productsSection">
+        <div class="container">
+            <div class="section-header">
+                <h3 id="productsTitle">Productos y Servicios Populares</h3>
+                <div class="sort-options">
+                    <select id="sortSelect">
+                        <option value="newest">Más recientes</option>
+                        <option value="price-low">Precio: bajo-alto</option>
+                        <option value="price-high">Precio: alto-bajo</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Productos se cargan dinámicamente -->
+            </div>
+            <div class="loading" id="loadingSpinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                Cargando...
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Publicar Anuncio -->
+    <div class="modal" id="publishModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Publicar Anuncio Gratis</h3>
+                <span class="close" id="closePublish">&times;</span>
+            </div>
+            <form id="publishForm">
+                <div class="form-group">
+                    <label>Título del anuncio</label>
+                    <input type="text" id="adTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select id="adCategory" required>
+                        <option value="autos">Autos y Motos</option>
+                        <option value="electronica">Electrónica</option>
+                        <option value="casas">Casas y Alquileres</option>
+                        <option value="ropa">Ropa y Accesorios</option>
+                        <option value="telefonos">Teléfonos</option>
+                        <option value="trabajo">Trabajo</option>
+                        <option value="servicios">Servicios</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Precio (CUP)</label>
+                    <input type="number" id="adPrice" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="adDescription" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono/WhatsApp</label>
+                    <input type="tel" id="adPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Fotos (máx 4)</label>
+                    <input type="file" id="adPhotos" multiple accept="image/*">
+                    <div class="photo-preview" id="photoPreview"></div>
+                </div>
+                <button type="submit" class="btn-primary full-width">Publicar Anuncio</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detalle Producto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content product-modal">
+            <div class="modal-header">
+                <h3 id="modalTitle"></h3>
+                <span class="close" id="closeProduct">&times;</span>
+            </div>
+            <div class="product-detail">
+                <div class="product-images">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="product-info">
+                    <div class="price" id="modalPrice"></div>
+                    <div class="location" id="modalLocation"></div>
+                    <div class="description" id="modalDescription"></div>
+                    <div class="contact-actions">
+                        <a id="whatsappBtn" class="btn-whatsapp" target="_blank">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                        <button id="phoneBtn" class="btn-phone">
+                            <i class="fas fa-phone"></i> Llamar
+                        </button>
+                    </div>
+                    <button class="btn-favorite" id="favoriteBtn">
+                        <i class="far fa-heart"></i> Favoritos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Iniciar Sesión</h3>
+                <span class="close" id="closeLogin">&times;</span>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" id="loginPhone" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">Entrar</button>
+                <p class="login-info">No tienes cuenta? Se crea automáticamente</p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
